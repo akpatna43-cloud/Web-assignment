@@ -1,0 +1,51 @@
+<!-- Tells the browser to use modern HTML. -->
+<!doctype html> <!-- Starts this HTML document. -->
+<!-- Sets the page language. -->
+<html lang="en"> <!-- Opens the page. -->
+<!-- Holds the browser setup. -->
+<head> <!-- Starts the page setup. -->
+<meta charset="utf-8"> <!-- Sets the text encoding. -->
+<meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Fits phones and computers. -->
+<title>Paper Trail | Register</title> <!-- Sets the browser tab name. -->
+<link rel="stylesheet" href="style.css"> <!-- Loads the shared styles. -->
+<script src="script.js" defer></script> <!-- Loads the shared page behavior. -->
+</head> <!-- Ends the page setup. -->
+<!-- Shows everything visitors can see. -->
+<body> <!-- Starts the visible page. -->
+<!-- Holds the logo and navigation links. -->
+<header class="site-header"><div class="header-inner"> <!-- Starts and aligns the header. -->
+<a class="brand" href="index.html">Paper Trail<span>.</span></a> <!-- Links the shop name home. -->
+<nav class="main-nav" aria-label="Main navigation"> <!-- Starts the main menu. -->
+<a href="index.html">Home</a> <!-- Opens the home page. -->
+<a href="about.html">About us</a> <!-- Opens the about page. -->
+<a href="about.html#contact">Contact us</a> <!-- Jumps to the contact form. -->
+<a href="login.html">Login</a> <!-- Opens the login page. -->
+<a class="current" href="register.html">Register</a> <!-- Opens the register page. -->
+</nav> <!-- Ends the main menu. -->
+<a class="bag-count" href="index.html#cart" aria-label="View shopping cart"><span aria-hidden="true">🛒</span><span>Cart</span><span class="cart-badge" id="bag-count">0</span></a> <!-- Opens the cart and shows its item count. -->
+</div></header> <!-- Ends the header. -->
+<!-- Holds the registration form. -->
+<main class="form-main"> <!-- Starts the main content. -->
+<section class="form-card"> <!-- Starts the form card. -->
+<p class="eyebrow">Join the little shop</p> <!-- Labels the form. -->
+<h1>Register</h1> <!-- Shows the form heading. -->
+<p class="form-intro">This demo checks your details in the browser, but it does not save an account.</p> <!-- Explains the demo. -->
+<form class="demo-form" id="register-form"> <!-- Starts the registration form. -->
+<label for="register-name">Your name</label> <!-- Names the name field. -->
+<input id="register-name" name="name" type="text" placeholder="Your name" autocomplete="name" required> <!-- Collects a name. -->
+<label for="register-email">Email address</label> <!-- Names the email field. -->
+<input id="register-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required> <!-- Collects an email. -->
+<label for="register-password">Password</label> <!-- Names the password field. -->
+<input id="register-password" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required> <!-- Collects a password. -->
+<label for="confirm-password">Confirm password</label> <!-- Names the confirmation field. -->
+<input id="confirm-password" name="confirm-password" type="password" placeholder="Type it again" autocomplete="new-password" required> <!-- Confirms the password. -->
+<button class="button-link form-button" type="submit">Create account</button> <!-- Submits the demo form. -->
+<p class="form-message" aria-live="polite"></p> <!-- Shows form feedback. -->
+</form> <!-- Ends the registration form. -->
+<p class="form-switch">Already registered? <a href="login.html">Login here</a></p> <!-- Links to login. -->
+</section> <!-- Ends the form card. -->
+</main> <!-- Ends the main content. -->
+<!-- Shows the page footer. -->
+<footer class="site-footer"><p>© 2026 Paper Trail. A small class project.</p></footer> <!-- Ends the footer. -->
+</body> <!-- Ends the visible page. -->
+</html> <!-- Ends the HTML document. -->
