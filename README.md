@@ -8,15 +8,19 @@ Paper Trail is a small stationery and study supplies e-commerce website made as 
 - **About us** (`about.html`) — tells the shop story and includes the Contact us form.
 - **Login** (`login.html`) — a front-end login form demo.
 - **Register** (`register.html`) — a front-end registration form demo.
+- **My orders** (`orders.html`) — lists demo purchases and lets visitors record a return request or cancel an order.
 
 The Contact us form is part of the About us page, so there is no separate Contact page.
 
 ## Features
 
 - Add products to the cart and see the quantity and total price.
+- Buy a product directly and view the saved demo order in My orders.
+- Return and cancel actions update the demo order status.
 - The header cart button shows the item count and links to the cart section.
 - Remove an item or clear the whole cart.
 - The cart is saved in the browser with `localStorage`.
+- Demo orders are saved in the browser with `localStorage`.
 - The forms check required fields and show a message when submitted.
 - The layout adjusts for smaller screens.
 - All 10 supplied product photos are stored locally in the `images` folder.
@@ -38,6 +42,7 @@ The [detailed project guide PDF](output/pdf/Paper_Trail_Project_Guide.pdf) expla
 - `about.html` — about information and contact form.
 - `login.html` — login form.
 - `register.html` — registration form.
+- `orders.html` — demo order history.
 - `style.css` — styles shared by all pages.
 - `script.js` — cart and form interactions.
 - `images/` — product photos used on the home page.

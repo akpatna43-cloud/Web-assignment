@@ -14,10 +14,86 @@ document.addEventListener("DOMContentLoaded", function () { // Starts the page s
   } catch (error) { // Handles saved data that is not valid JSON.
     cart = []; // Starts over with an empty cart.
   } // Ends the storage check.
+  // Reads demo orders saved in this browser.
+  let orders = [];
+  try {
+    orders = JSON.parse(localStorage.getItem("paperTrailOrders") || "[]");
+    if (!Array.isArray(orders)) {
+      orders = [];
+    }
+  } catch (error) {
+    orders = [];
+  }
   // Saves the current cart in browser storage.
   function saveCart() { // Starts the save function.
     localStorage.setItem("paperTrailCart", JSON.stringify(cart)); // Stores the cart as JSON.
   } // Ends the save function.
+  // Saves demo orders in this browser.
+  function saveOrders() {
+    localStorage.setItem("paperTrailOrders", JSON.stringify(orders));
+  }
+  // Formats rupee prices with Indian digit grouping.
+  function formatPrice(price) {
+    return "₹" + Number(price).toLocaleString("en-IN");
+  }
+  // Draws saved orders on the My orders page.
+  function renderOrders() {
+    const orderList = document.getElementById("order-list");
+    const emptyMessage = document.getElementById("no-orders");
+    if (!orderList || !emptyMessage) {
+      return;
+    }
+    orderList.innerHTML = "";
+    emptyMessage.hidden = orders.length > 0;
+    orders.forEach(function (order) {
+      const card = document.createElement("article");
+      const details = document.createElement("div");
+      const reference = document.createElement("p");
+      const title = document.createElement("h2");
+      const price = document.createElement("p");
+      const status = document.createElement("span");
+      const actions = document.createElement("div");
+      const returnButton = document.createElement("button");
+      const cancelButton = document.createElement("button");
+      const placedDate = new Date(order.placedAt).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+      card.className = "order-card";
+      details.className = "order-details";
+      reference.className = "order-reference";
+      reference.textContent = "Order " + order.id + " · " + placedDate;
+      title.className = "order-title";
+      title.textContent = order.name;
+      price.className = "order-price";
+      price.textContent = formatPrice(order.price * order.quantity) + " · Qty " + order.quantity;
+      status.className = "order-status";
+      status.textContent = order.status;
+      actions.className = "order-actions";
+      returnButton.className = "small-button order-action";
+      returnButton.dataset.orderId = order.id;
+      returnButton.dataset.orderAction = "return";
+      returnButton.textContent = "Request return";
+      returnButton.type = "button";
+      returnButton.disabled = order.status !== "Processing";
+      cancelButton.className = "small-button order-action";
+      cancelButton.dataset.orderId = order.id;
+      cancelButton.dataset.orderAction = "cancel";
+      cancelButton.textContent = "Cancel order";
+      cancelButton.type = "button";
+      cancelButton.disabled = order.status !== "Processing";
+      details.appendChild(reference);
+      details.appendChild(title);
+      details.appendChild(price);
+      actions.appendChild(returnButton);
+      actions.appendChild(cancelButton);
+      card.appendChild(details);
+      card.appendChild(status);
+      card.appendChild(actions);
+      orderList.appendChild(card);
+    });
+  }
   // Updates the header count and the cart list.
   function updateCart() { // Starts the cart update function.
     // Counts every item, including repeated products.
@@ -42,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function () { // Starts the page s
         totalPrice = totalPrice + linePrice; // Adds the row price to the total.
         row.className = "cart-row"; // Gives the row its styles.
         itemName.textContent = item.name + " × " + item.quantity; // Shows the name and quantity.
-        itemPrice.textContent = "₹" + linePrice; // Shows the row price.
+        itemPrice.textContent = formatPrice(linePrice); // Shows the row price.
         removeButton.className = "small-button remove-button"; // Gives the button its styles.
         removeButton.textContent = "Remove"; // Labels the remove button.
         removeButton.type = "button"; // Prevents it from submitting a form.
@@ -59,12 +135,31 @@ document.addEventListener("DOMContentLoaded", function () { // Starts the page s
         row.appendChild(removeButton); // Adds the button to its row.
         cartList.appendChild(row); // Adds the row to the cart list.
       }); // Ends the cart item loop.
-      cartTotal.textContent = totalPrice; // Shows the full price.
+      cartTotal.textContent = totalPrice.toLocaleString("en-IN"); // Shows the full price.
       cartEmpty.hidden = cart.length > 0; // Hides the empty message when needed.
     } // Ends the cart section check.
   } // Ends the cart update function.
   // Shows the saved cart when the page opens.
   updateCart(); // Draws the cart for this page.
+  renderOrders();
+  const orderList = document.getElementById("order-list");
+  if (orderList) {
+    orderList.addEventListener("click", function (event) {
+      const actionButton = event.target.closest(".order-action");
+      if (!actionButton) {
+        return;
+      }
+      const order = orders.find(function (item) {
+        return item.id === actionButton.dataset.orderId;
+      });
+      if (!order || order.status !== "Processing") {
+        return;
+      }
+      order.status = actionButton.dataset.orderAction === "cancel" ? "Cancelled" : "Return requested";
+      saveOrders();
+      renderOrders();
+    });
+  }
   // Finds the add buttons below the products.
   const addButtons = document.querySelectorAll(".add-button"); // Saves all add buttons.
   // Adds a click action to every product button.
@@ -90,6 +185,23 @@ document.addEventListener("DOMContentLoaded", function () { // Starts the page s
       }, 900); // Waits less than one second.
     }); // Ends the click action.
   }); // Ends the button loop.
+  // Places a one-item demo order and opens its order history.
+  const buyButtons = document.querySelectorAll(".buy-button");
+  buyButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const order = {
+        id: "PT-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(),
+        name: button.dataset.name,
+        price: Number(button.dataset.price),
+        quantity: 1,
+        placedAt: Date.now(),
+        status: "Processing"
+      };
+      orders.unshift(order);
+      saveOrders();
+      window.location.href = "orders.html";
+    });
+  });
   // Lets a visitor clear all products from the cart.
   const clearButton = document.getElementById("clear-cart"); // Finds the clear button.
   if (clearButton) { // Checks that this page has a clear button.

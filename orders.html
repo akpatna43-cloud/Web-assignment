@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trail | My orders</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">Paper Trail<span>.</span></a>
+<nav class="main-nav" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a class="current" href="orders.html" aria-current="page">My orders</a>
+<a href="about.html">About us</a>
+<a href="about.html#contact">Contact us</a>
+<a href="login.html">Login</a>
+<a href="register.html">Register</a>
+</nav>
+<a class="bag-count" href="index.html#cart" aria-label="View shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17h8.7a2 2 0 0 0 1.9-1.4L22 8H6"></path></svg><span>Cart</span><span class="cart-badge" id="bag-count">0</span></a>
+</div>
+</header>
+<main class="orders-main">
+<div class="orders-heading">
+<p class="eyebrow">Order history</p>
+<h1>My orders</h1>
+<p class="orders-intro">Your Paper Trail purchases in one place</p>
+</div>
+<section class="orders-panel" aria-label="Order history">
+<p class="orders-note">This class demo saves orders in this browser. Return and cancel actions update the demo status only.</p>
+<p class="order-empty" id="no-orders">No orders yet. Browse the shop and choose Buy now to get started.</p>
+<div class="order-list" id="order-list" aria-live="polite"></div>
+</section>
+</main>
+<footer class="site-footer"><p>© 2026 Paper Trail. A small class project.</p></footer>
+</body>
+</html>

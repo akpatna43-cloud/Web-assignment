@@ -4,9 +4,16 @@
 } /* Ends the universal selector. */
 /* Sets the main font and colors. */
 :root { /* Starts shared page settings. */
+  --olive-950: #2B3A0A;
+  --olive-800: #4D6B17;
+  --olive-600: #7A9F2A;
+  --olive-400: #B4D658;
+  --olive-200: #D9EC9A;
+  --olive-50: #F5FAE6;
+  --olive-line: rgba(43, 58, 10, 0.14);
   font-family: Arial, Helvetica, sans-serif; /* Uses common fonts. */
-  color: #26332d; /* Sets the main text color. */
-  background: #faf9f5; /* Sets the page background. */
+  color: var(--olive-950); /* Sets the main text color. */
+  background: var(--olive-50); /* Sets the page background. */
 } /* Ends shared page settings. */
 /* Removes the browser's default page margin. */
 body { /* Starts the body rules. */
@@ -15,13 +22,13 @@ body { /* Starts the body rules. */
 } /* Ends the body rules. */
 /* Gives the top navigation a soft green background. */
 .site-header { /* Starts the header rules. */
-  background: #eef1e8; /* Adds the pale green background. */
-  border-bottom: 1px solid #dce2d6; /* Separates the header from the page. */
+  background: var(--olive-50); /* Keeps the navigation quiet. */
+  border-bottom: 1px solid var(--olive-line); /* Separates the header from the page. */
 } /* Ends the header rules. */
 /* Lines up the logo, links, and bag count. */
 .header-inner { /* Starts the header layout. */
-  width: min(1100px, calc(100% - 40px)); /* Limits the header width. */
-  min-height: 76px; /* Gives the header breathing room. */
+  width: min(1240px, calc(100% - 64px)); /* Limits the header width. */
+  min-height: 72px; /* Gives the header breathing room. */
   margin: 0 auto; /* Centers the header. */
   display: flex; /* Places items in a row. */
   align-items: center; /* Aligns items vertically. */
@@ -30,16 +37,16 @@ body { /* Starts the body rules. */
 } /* Ends the header layout. */
 /* Styles the shop name. */
 .brand { /* Starts the brand rules. */
-  color: #26332d; /* Uses the main text color. */
+  color: var(--olive-950); /* Uses the main text color. */
   font-family: Georgia, "Times New Roman", serif; /* Gives the logo a warm feel. */
-  font-size: 25px; /* Makes the name easy to spot. */
-  font-weight: bold; /* Makes the name stand out. */
+  font-size: 24px; /* Makes the name easy to spot. */
+  font-weight: 600; /* Makes the name stand out. */
   text-decoration: none; /* Removes the link underline. */
   white-space: nowrap; /* Keeps the name on one line. */
 } /* Ends the brand rules. */
 /* Colors the dot after the shop name. */
 .brand span { /* Starts the logo dot rules. */
-  color: #bb7957; /* Uses the warm accent. */
+  color: var(--olive-600); /* Uses the olive accent. */
 } /* Ends the logo dot rules. */
 /* Arranges the page links in a row. */
 .main-nav { /* Starts the navigation rules. */
@@ -47,69 +54,84 @@ body { /* Starts the body rules. */
   align-items: center; /* Aligns links vertically. */
   flex-wrap: wrap; /* Lets links wrap on narrow screens. */
   justify-content: center; /* Centers links when they wrap. */
-  gap: 18px; /* Adds space between links. */
+  gap: 16px; /* Adds space between links. */
 } /* Ends the navigation rules. */
 /* Styles each navigation link. */
 .main-nav a { /* Starts the link rules. */
-  color: #4f5d54; /* Uses softer text. */
+  color: var(--olive-800); /* Uses softer text. */
   font-size: 14px; /* Keeps the menu compact. */
   text-decoration: none; /* Removes the underline. */
 } /* Ends the link rules. */
 /* Highlights the open page and hovered links. */
 .main-nav a.current, .main-nav a:hover { /* Starts the active link rules. */
-  color: #9a5738; /* Uses the warm accent color. */
+  color: var(--olive-800); /* Uses the olive accent color. */
 } /* Ends the active link rules. */
+.main-nav a.current {
+  color: var(--olive-950);
+  text-decoration: underline;
+  text-decoration-color: var(--olive-600);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
 /* Styles the bag count pill. */
 .bag-count { /* Starts the bag count rules. */
   display: inline-flex; /* Lines up the icon, label, and count. */
   align-items: center; /* Centers all cart parts vertically. */
-  gap: 9px; /* Adds space between the cart parts. */
+  gap: 8px; /* Adds space between the cart parts. */
   margin: 0; /* Removes the default paragraph margin. */
-  padding: 8px 10px 8px 13px; /* Adds room around the cart label. */
-  border: 1px solid #26332d; /* Gives the button a neat edge. */
-  border-radius: 24px; /* Makes the button pill-shaped. */
-  background: #26332d; /* Makes the cart easy to spot. */
+  padding: 8px 12px; /* Adds room around the cart label. */
+  border: 1px solid var(--olive-950); /* Gives the button a neat edge. */
+  border-radius: 8px; /* Matches the other controls. */
+  background: var(--olive-950); /* Makes the cart easy to spot. */
   color: white; /* Keeps the cart label readable. */
   font-size: 13px; /* Keeps the button compact. */
-  font-weight: bold; /* Makes the cart label clear. */
+  font-weight: 500; /* Makes the cart label clear. */
   text-decoration: none; /* Removes the link underline. */
   white-space: nowrap; /* Keeps the count together. */
-  box-shadow: 0 4px 10px #26332d20; /* Adds a soft shadow. */
-  transition: background 0.2s, transform 0.2s; /* Makes hover changes smooth. */
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1); /* Makes hover changes smooth. */
 } /* Ends the bag count rules. */
-/* Lifts the cart button slightly when hovered. */
+/* Changes the cart surface on hover. */
 .bag-count:hover { /* Starts the cart hover rules. */
-  background: #3b5145; /* Lightens the dark background. */
-  transform: translateY(-1px); /* Lifts the button a little. */
+  background: var(--olive-800); /* Lightens the dark background. */
 } /* Ends the cart hover rules. */
 /* Styles the cart item count as a round badge. */
 .cart-badge { /* Starts the count badge rules. */
-  width: 23px; /* Sets the badge width. */
-  height: 23px; /* Sets the badge height. */
+  width: 24px; /* Sets the badge width. */
+  height: 24px; /* Sets the badge height. */
   display: grid; /* Uses grid to center the number. */
   place-items: center; /* Centers the number in the badge. */
-  border-radius: 50%; /* Makes the badge circular. */
-  background: #e6b878; /* Gives the count a warm highlight. */
-  color: #26332d; /* Makes the number easy to read. */
+  border-radius: 7px; /* Keeps the count compact. */
+  background: var(--olive-400); /* Gives the count a clear highlight. */
+  color: var(--olive-950); /* Makes the number easy to read. */
   font-size: 12px; /* Sets the number size. */
 } /* Ends the count badge rules. */
 /* Shows keyboard users when the cart is focused. */
 .bag-count:focus-visible { /* Starts the cart focus rules. */
-  outline: 3px solid #c98b69; /* Draws a visible focus ring. */
+  outline: 2px solid var(--olive-600); /* Draws a visible focus ring. */
   outline-offset: 3px; /* Separates the ring from the button. */
 } /* Ends the cart focus rules. */
+.bag-count svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 /* Gives the welcome section a pale background and two columns. */
 .hero { /* Starts the welcome section rules. */
-  width: min(1100px, calc(100% - 40px)); /* Limits the section width. */
-  min-height: 340px; /* Gives the section height. */
-  margin: 34px auto 56px; /* Centers and spaces the section. */
+  width: min(1240px, calc(100% - 64px)); /* Limits the section width. */
+  min-height: 360px; /* Gives the section height. */
+  margin: 32px auto 48px; /* Centers and spaces the section. */
   padding: 48px; /* Adds room inside the section. */
   display: flex; /* Places the text and note in a row. */
   align-items: center; /* Aligns both columns vertically. */
   justify-content: space-between; /* Separates the columns. */
-  gap: 40px; /* Adds a gap between columns. */
-  border-radius: 18px; /* Rounds the corners. */
-  background: #e9eee4; /* Adds the pale green color. */
+  gap: 32px; /* Adds a gap between columns. */
+  border-radius: 16px; /* Rounds the corners. */
+  background: var(--olive-200); /* Adds the soft olive color. */
 } /* Ends the welcome section rules. */
 /* Keeps the welcome text from getting too wide. */
 .hero-copy { /* Starts the welcome text rules. */
@@ -118,84 +140,99 @@ body { /* Starts the body rules. */
 /* Styles the small labels above headings. */
 .eyebrow { /* Starts the label rules. */
   margin: 0 0 12px; /* Adds space below the label. */
-  color: #9a5738; /* Uses the warm accent. */
+  color: var(--olive-800); /* Uses the olive accent. */
   font-size: 12px; /* Makes the label small. */
-  font-weight: bold; /* Helps the label stand out. */
-  letter-spacing: 1.5px; /* Spreads letters slightly. */
-  text-transform: uppercase; /* Shows the label in capitals. */
+  font-weight: 500; /* Helps the label stand out. */
+  letter-spacing: 0; /* Keeps small labels easy to read. */
 } /* Ends the label rules. */
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-radius: 1px;
+  background: var(--olive-600);
+}
 /* Uses serif text for the main headings. */
 h1, h2 { /* Starts the heading rules. */
   margin: 0; /* Removes default heading margins. */
-  color: #26332d; /* Uses the main text color. */
+  color: var(--olive-950); /* Uses the main text color. */
   font-family: Georgia, "Times New Roman", serif; /* Gives headings a warm feel. */
   font-weight: normal; /* Keeps headings from looking too heavy. */
 } /* Ends the heading rules. */
 /* Sets the welcome heading size. */
 .hero h1 { /* Starts the welcome heading rules. */
   max-width: 540px; /* Keeps the heading easy to scan. */
-  font-size: clamp(38px, 6vw, 64px); /* Adjusts size to the screen. */
-  line-height: 1.05; /* Keeps the lines close. */
+  font-size: clamp(38px, 5vw, 60px); /* Adjusts size to the screen. */
+  line-height: 1.08; /* Keeps the lines close. */
 } /* Ends the welcome heading rules. */
 /* Styles the short welcome paragraph. */
 .hero-text { /* Starts the welcome paragraph rules. */
   max-width: 490px; /* Keeps lines comfortable to read. */
-  margin: 18px 0 24px; /* Adds space around the paragraph. */
-  color: #59655d; /* Uses a softer text color. */
+  margin: 16px 0 24px; /* Adds space around the paragraph. */
+  color: var(--olive-800); /* Uses a softer text color. */
   font-size: 17px; /* Makes the text easy to read. */
   line-height: 1.7; /* Adds room between lines. */
 } /* Ends the welcome paragraph rules. */
 /* Styles links that look like buttons. */
 .button-link { /* Starts the button rules. */
   display: inline-block; /* Allows padding around the link. */
-  padding: 13px 19px; /* Adds room inside the button. */
+  min-height: 48px; /* Keeps the action easy to use. */
+  padding: 12px 20px; /* Adds room inside the button. */
   border: 0; /* Removes a default border. */
-  border-radius: 7px; /* Softens the corners. */
-  background: #a45f3e; /* Adds a warm brown background. */
+  border-radius: 8px; /* Softens the corners. */
+  background: var(--olive-950); /* Adds a deep olive background. */
   color: white; /* Makes the text white. */
   font: inherit; /* Uses the page font. */
-  font-weight: bold; /* Makes the label clear. */
+  font-weight: 500; /* Makes the label clear. */
   text-align: center; /* Centers the label. */
   text-decoration: none; /* Removes link underline. */
   cursor: pointer; /* Shows it can be clicked. */
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 } /* Ends the button rules. */
 /* Darkens the button on hover. */
 .button-link:hover { /* Starts the button hover rules. */
-  background: #874b30; /* Uses a darker brown. */
+  background: var(--olive-800); /* Uses a lighter olive step. */
 } /* Ends the button hover rules. */
+.button-link:focus-visible, .small-button:focus-visible, .main-nav a:focus-visible, .brand:focus-visible {
+  outline: 2px solid var(--olive-600);
+  outline-offset: 3px;
+}
 /* Shows a real stationery photo beside the welcome text. */
 .hero-photo { /* Starts the hero photo rules. */
-  width: 40%; /* Gives the photo space beside the text. */
-  min-width: 300px; /* Keeps the photo clear on smaller screens. */
+  width: 44%; /* Gives the photo space beside the text. */
+  min-width: 320px; /* Keeps the photo clear on smaller screens. */
   margin: 0; /* Removes the default figure margin. */
   overflow: hidden; /* Keeps the image within rounded corners. */
-  border: 1px solid #e1ded5; /* Adds a light photo border. */
+  border: 1px solid var(--olive-line); /* Adds a light photo border. */
   border-radius: 14px; /* Rounds the photo corners. */
   background: white; /* Gives the caption a clean background. */
-  box-shadow: 0 12px 30px #26332d18; /* Adds a soft shadow. */
+  box-shadow: 0 8px 24px rgba(43, 58, 10, 0.08); /* Adds a quiet, neutral shadow. */
 } /* Ends the hero photo rules. */
 /* Crops the hero photo neatly. */
 .hero-photo img { /* Starts the hero image rules. */
   display: block; /* Removes the gap below the image. */
   width: 100%; /* Fills the photo frame. */
-  height: 250px; /* Sets the photo height. */
+  height: 272px; /* Sets the photo height. */
   object-fit: cover; /* Crops without stretching the image. */
 } /* Ends the hero image rules. */
 /* Styles the small photo credit. */
 .hero-photo figcaption { /* Starts the hero credit rules. */
-  padding: 8px 10px; /* Adds space around the credit. */
-  color: #7b837d; /* Uses muted text. */
-  font-size: 11px; /* Keeps the credit subtle. */
+  padding: 8px 12px; /* Adds space around the credit. */
+  color: var(--olive-800); /* Uses muted text. */
+  font-size: 12px; /* Keeps the credit subtle. */
   text-align: right; /* Aligns the credit to the edge. */
 } /* Ends the hero credit rules. */
 /* Styles the photo credit links. */
 .hero-photo a, .product-picture a { /* Starts the image link rules. */
-  color: #8f5235; /* Uses the warm accent. */
+  color: var(--olive-800); /* Uses the olive accent. */
 } /* Ends the image link rules. */
 /* Sets the product section width. */
 .shop-section { /* Starts the shop section rules. */
-  width: min(1100px, calc(100% - 40px)); /* Limits the section width. */
-  margin: 0 auto 70px; /* Centers and spaces the section. */
+  width: min(1240px, calc(100% - 64px)); /* Limits the section width. */
+  margin: 0 auto 64px; /* Centers and spaces the section. */
 } /* Ends the shop section rules. */
 /* Adds space below the product heading. */
 .section-heading { /* Starts the section heading rules. */
@@ -208,97 +245,119 @@ h1, h2 { /* Starts the heading rules. */
 /* Explains that the displayed prices are examples. */
 .shop-note { /* Starts the shop note rules. */
   margin: 8px 0 0; /* Adds a little space below the title. */
-  color: #7b837d; /* Uses muted text. */
+  color: var(--olive-800); /* Uses muted text. */
   font-size: 13px; /* Keeps the note small. */
 } /* Ends the shop note rules. */
-/* Arranges the product cards in three columns. */
+/* Arranges the product cards in a responsive grid. */
 .product-grid { /* Starts the product grid rules. */
   display: grid; /* Uses a simple grid. */
-  grid-template-columns: repeat(3, 1fr); /* Makes three equal columns. */
-  gap: 22px; /* Adds space between cards. */
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* Gives the catalog room to scan. */
+  gap: 24px; /* Adds space between cards. */
 } /* Ends the product grid rules. */
 /* Gives each product a white card. */
 .product-card { /* Starts the product card rules. */
   overflow: hidden; /* Keeps content inside rounded corners. */
-  border: 1px solid #e9e5dc; /* Draws a soft card edge. */
-  border-radius: 12px; /* Rounds the card corners. */
+  border: 1px solid var(--olive-line); /* Draws a soft card edge. */
+  border-radius: 14px; /* Rounds the card corners. */
   background: white; /* Makes the card background white. */
 } /* Ends the product card rules. */
 /* Holds each product photo and its small credit. */
 .product-picture { /* Starts the product picture rules. */
   margin: 0; /* Removes the default figure margin. */
-  background: #f2eee6; /* Adds a quiet background behind images. */
+  background: var(--olive-50); /* Adds a quiet background behind images. */
 } /* Ends the product picture rules. */
 /* Crops product images to a matching size. */
 .product-picture img { /* Starts the product image rules. */
   display: block; /* Removes the gap below each image. */
   width: 100%; /* Fills the product card. */
-  height: 185px; /* Keeps the product cards even. */
+  height: 192px; /* Keeps the product cards even. */
   object-fit: cover; /* Crops without stretching. */
 } /* Ends the product image rules. */
 /* Keeps photo credits small and tidy. */
 .product-picture figcaption { /* Starts the product credit rules. */
-  padding: 7px 10px; /* Adds space around the credit. */
-  color: #7b837d; /* Uses muted text. */
+  padding: 8px 12px; /* Adds space around the credit. */
+  color: var(--olive-800); /* Uses muted text. */
   font-size: 10px; /* Keeps the credit subtle. */
 } /* Ends the product credit rules. */
 /* Adds space around product information. */
 .product-details { /* Starts the product detail rules. */
-  padding: 18px; /* Adds room inside each card. */
+  padding: 20px; /* Adds room inside each card. */
 } /* Ends the product detail rules. */
 /* Styles each product name. */
 .product-details h3 { /* Starts the product title rules. */
-  margin: 0 0 7px; /* Adds space below the title. */
-  color: #26332d; /* Uses the main text color. */
+  margin: 0 0 8px; /* Adds space below the title. */
+  color: var(--olive-950); /* Uses the main text color. */
   font-family: Georgia, "Times New Roman", serif; /* Matches the headings. */
-  font-size: 22px; /* Sets the title size. */
+  font-size: 20px; /* Sets the title size. */
   font-weight: normal; /* Keeps the title light. */
 } /* Ends the product title rules. */
 /* Styles product descriptions. */
 .product-details p { /* Starts the description rules. */
-  min-height: 42px; /* Keeps card rows aligned. */
-  margin: 0 0 18px; /* Adds space below the text. */
-  color: #6b746d; /* Uses muted text. */
+  min-height: 44px; /* Keeps card rows aligned. */
+  margin: 0 0 16px; /* Adds space below the text. */
+  color: var(--olive-800); /* Uses secondary text. */
   font-size: 14px; /* Keeps the description compact. */
   line-height: 1.5; /* Makes text easy to read. */
 } /* Ends the description rules. */
 /* Aligns each product price and button. */
 .product-bottom { /* Starts the product bottom rules. */
-  display: flex; /* Places price and button in a row. */
-  align-items: center; /* Aligns them vertically. */
-  justify-content: space-between; /* Moves them to each side. */
-  gap: 10px; /* Adds a small gap between them. */
+  display: grid;
+  gap: 12px;
 } /* Ends the product bottom rules. */
+.product-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 8px;
+}
+.product-actions .small-button {
+  min-width: 0;
+  padding-right: 8px;
+  padding-left: 8px;
+  white-space: nowrap;
+}
+.buy-button {
+  border-color: var(--olive-950);
+  background: var(--olive-950);
+  color: white;
+}
+.buy-button:hover {
+  border-color: var(--olive-800);
+  background: var(--olive-800);
+}
 /* Styles product prices. */
 .product-bottom strong { /* Starts the price rules. */
-  color: #26332d; /* Uses the main text color. */
+  color: var(--olive-950); /* Uses the main text color. */
+  font-variant-numeric: tabular-nums;
 } /* Ends the price rules. */
 /* Styles the smaller add button. */
 .small-button { /* Starts the small button rules. */
-  padding: 9px 11px; /* Adds room inside the button. */
-  border: 1px solid #a45f3e; /* Draws a warm outline. */
-  border-radius: 6px; /* Rounds the corners. */
+  min-height: 40px; /* Keeps the control easy to use. */
+  padding: 8px 12px; /* Adds room inside the button. */
+  border: 1px solid var(--olive-600); /* Draws an olive outline. */
+  border-radius: 8px; /* Rounds the corners. */
   background: white; /* Keeps the button light. */
-  color: #8f5235; /* Uses a brown label. */
+  color: var(--olive-950); /* Uses a high-contrast label. */
   font: inherit; /* Uses the page font. */
   font-size: 13px; /* Keeps the button compact. */
   cursor: pointer; /* Shows it can be clicked. */
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
 } /* Ends the small button rules. */
 /* Adds a light background on hover. */
 .small-button:hover { /* Starts the small button hover rules. */
-  background: #f7eee8; /* Uses a light warm color. */
+  background: var(--olive-200); /* Uses a soft olive hover state. */
+  border-color: var(--olive-800);
 } /* Ends the small button hover rules. */
 /* Gives the cart its own simple panel. */
 .cart-section { /* Starts the cart panel rules. */
-  margin-bottom: 60px; /* Adds space below the cart. */
-  padding: 26px; /* Adds room inside the cart. */
-  border: 1px solid #e9e5dc; /* Draws a soft edge. */
-  border-radius: 12px; /* Rounds the panel corners. */
+  margin-bottom: 48px; /* Adds space below the cart. */
+  padding: 28px; /* Adds room inside the cart. */
+  border: 1px solid var(--olive-line); /* Draws a soft edge. */
+  border-radius: 16px; /* Rounds the panel corners. */
   background: white; /* Gives the panel a white background. */
 } /* Ends the cart panel rules. */
 /* Styles the empty cart message. */
 .cart-empty { /* Starts the empty message rules. */
-  color: #6b746d; /* Uses muted text. */
+  color: var(--olive-800); /* Uses secondary text. */
   font-size: 14px; /* Keeps the message compact. */
 } /* Ends the empty message rules. */
 /* Removes the default list marks from cart items. */
@@ -311,9 +370,9 @@ h1, h2 { /* Starts the heading rules. */
 .cart-row { /* Starts the cart row rules. */
   display: flex; /* Places row items side by side. */
   align-items: center; /* Aligns row items vertically. */
-  gap: 14px; /* Adds room between row items. */
-  padding: 14px 0; /* Adds vertical room around the row. */
-  border-bottom: 1px solid #eeeae2; /* Separates cart rows. */
+  gap: 16px; /* Adds room between row items. */
+  padding: 12px 0; /* Adds vertical room around the row. */
+  border-bottom: 1px solid var(--olive-line); /* Separates cart rows. */
 } /* Ends the cart row rules. */
 /* Pushes the remove button to the end of each row. */
 .cart-row button { /* Starts the cart row button rules. */
@@ -323,8 +382,9 @@ h1, h2 { /* Starts the heading rules. */
 .cart-summary { /* Starts the cart summary rules. */
   display: flex; /* Places the label and total in a row. */
   justify-content: space-between; /* Moves them to each side. */
-  margin: 18px 0; /* Adds space above and below. */
+  margin: 20px 0; /* Adds space above and below. */
   font-size: 17px; /* Makes the total easy to read. */
+  font-variant-numeric: tabular-nums;
 } /* Ends the cart summary rules. */
 /* Styles the contact section placed below the about story. */
 .contact-card { /* Starts the contact card rules. */
@@ -332,37 +392,37 @@ h1, h2 { /* Starts the heading rules. */
 } /* Ends the contact card rules. */
 /* Sets the contact heading size. */
 .contact-card h2 { /* Starts the contact heading rules. */
-  margin-bottom: 10px; /* Adds space under the heading. */
+  margin-bottom: 12px; /* Adds space under the heading. */
   font-size: 34px; /* Makes the heading clear. */
 } /* Ends the contact heading rules. */
 /* Keeps the story page at a readable width. */
 .narrow-main { /* Starts the narrow page rules. */
   width: min(760px, calc(100% - 40px)); /* Limits the reading width. */
   min-height: calc(100vh - 180px); /* Leaves space for the footer. */
-  margin: 52px auto; /* Centers the story. */
+  margin: 48px auto; /* Centers the story. */
 } /* Ends the narrow page rules. */
 /* Gives the story a simple white card. */
 .story-panel { /* Starts the story card rules. */
   padding: clamp(24px, 6vw, 54px); /* Adjusts padding to the screen. */
-  border: 1px solid #e9e5dc; /* Draws a soft edge. */
-  border-radius: 14px; /* Rounds the card corners. */
+  border: 1px solid var(--olive-line); /* Draws a soft edge. */
+  border-radius: 16px; /* Rounds the card corners. */
   background: white; /* Makes the card white. */
 } /* Ends the story card rules. */
 /* Styles the story heading. */
 .story-panel h1 { /* Starts the story heading rules. */
   max-width: 600px; /* Keeps the heading readable. */
-  margin-bottom: 18px; /* Adds space below the heading. */
+  margin-bottom: 16px; /* Adds space below the heading. */
   font-size: clamp(36px, 6vw, 52px); /* Adjusts to the screen. */
   line-height: 1.1; /* Keeps the lines close. */
 } /* Ends the story heading rules. */
 /* Styles paragraphs in the story card. */
 .story-panel p:not(.eyebrow) { /* Starts the story paragraph rules. */
-  color: #5d6961; /* Uses a softer text color. */
+  color: var(--olive-800); /* Uses a softer text color. */
   line-height: 1.8; /* Adds space between lines. */
 } /* Ends the story paragraph rules. */
 /* Makes the first story paragraph larger. */
 .story-panel .lead { /* Starts the lead paragraph rules. */
-  color: #3c4941; /* Makes the lead darker. */
+  color: var(--olive-950); /* Makes the lead darker. */
   font-size: 18px; /* Makes the lead larger. */
 } /* Ends the lead paragraph rules. */
 /* Styles the story subheading. */
@@ -373,32 +433,35 @@ h1, h2 { /* Starts the heading rules. */
 /* Styles the values list. */
 .values-list { /* Starts the values list rules. */
   margin: 12px 0 28px; /* Adds space around the list. */
-  padding-left: 22px; /* Indents the list. */
-  color: #5d6961; /* Uses a softer text color. */
+  padding-left: 24px; /* Indents the list. */
+  color: var(--olive-800); /* Uses a softer text color. */
   line-height: 1.9; /* Spaces out list items. */
 } /* Ends the values list rules. */
 /* Centers the login, register, and contact forms. */
 .form-main { /* Starts the form page rules. */
   width: min(510px, calc(100% - 36px)); /* Limits the form width. */
   min-height: calc(100vh - 180px); /* Leaves room for the footer. */
-  margin: 42px auto; /* Centers the form. */
+  margin: 40px auto; /* Centers the form. */
 } /* Ends the form page rules. */
 /* Gives each form a white card background. */
 .form-card { /* Starts the form card rules. */
   padding: clamp(24px, 6vw, 42px); /* Adjusts padding to the screen. */
-  border: 1px solid #e9e5dc; /* Draws a soft edge. */
-  border-radius: 14px; /* Rounds the card corners. */
+  border: 1px solid var(--olive-line); /* Draws a soft edge. */
+  border-top: 4px solid var(--olive-400);
+  border-radius: 18px; /* Rounds the card corners. */
   background: white; /* Makes the card white. */
+  box-shadow: 0 8px 24px rgba(43, 58, 10, 0.08);
 } /* Ends the form card rules. */
 /* Styles the form heading. */
 .form-card h1 { /* Starts the form heading rules. */
   margin-bottom: 8px; /* Adds space below the heading. */
-  font-size: 42px; /* Makes the heading easy to see. */
+  font-size: clamp(36px, 5vw, 42px); /* Makes the heading easy to see. */
+  line-height: 1.08;
 } /* Ends the form heading rules. */
 /* Styles the short explanation above each form. */
 .form-intro { /* Starts the form introduction rules. */
   margin: 0 0 24px; /* Adds space below the introduction. */
-  color: #6b746d; /* Uses muted text. */
+  color: var(--olive-800); /* Uses secondary text. */
   font-size: 14px; /* Keeps the text compact. */
   line-height: 1.6; /* Adds space between lines. */
 } /* Ends the form introduction rules. */
@@ -409,30 +472,33 @@ h1, h2 { /* Starts the heading rules. */
 } /* Ends the form layout rules. */
 /* Styles the form labels. */
 .demo-form label { /* Starts the label rules. */
-  margin: 0 0 7px; /* Adds space below labels. */
-  color: #3f4a43; /* Uses dark green-gray text. */
+  margin: 0 0 8px; /* Adds space below labels. */
+  color: var(--olive-950); /* Uses dark olive text. */
   font-size: 14px; /* Sets a readable size. */
-  font-weight: bold; /* Makes labels easy to scan. */
+  font-weight: 500; /* Makes labels easy to scan. */
 } /* Ends the label rules. */
 /* Styles text boxes and the message box. */
 .demo-form input, .demo-form textarea { /* Starts the field rules. */
   width: 100%; /* Fills the available width. */
-  margin: 0 0 18px; /* Adds space below each field. */
-  padding: 12px 13px; /* Adds room inside each field. */
-  border: 1px solid #d9ded8; /* Draws a light outline. */
-  border-radius: 6px; /* Rounds the field corners. */
-  background: #fdfdfb; /* Adds a very light fill. */
-  color: #26332d; /* Uses the main text color. */
+  margin: 0 0 16px; /* Adds space below each field. */
+  padding: 12px; /* Adds room inside each field. */
+  border: 1px solid var(--olive-line); /* Draws a light outline. */
+  border-radius: 8px; /* Rounds the field corners. */
+  background: white; /* Adds a very light fill. */
+  color: var(--olive-950); /* Uses the main text color. */
   font: inherit; /* Uses the page font. */
   font-size: 15px; /* Sets the field text size. */
 } /* Ends the field rules. */
+.demo-form input {
+  min-height: 48px;
+}
 /* Lets visitors resize the message box vertically. */
 .demo-form textarea { /* Starts the message box rules. */
   resize: vertical; /* Allows vertical resizing. */
 } /* Ends the message box rules. */
 /* Shows which form field is selected. */
 .demo-form input:focus, .demo-form textarea:focus { /* Starts the focus rules. */
-  outline: 2px solid #c98b69; /* Highlights the selected field. */
+  outline: 2px solid var(--olive-600); /* Highlights the selected field. */
   outline-offset: 1px; /* Separates the outline from the field. */
 } /* Ends the focus rules. */
 /* Makes the form button fill the card width. */
@@ -442,33 +508,129 @@ h1, h2 { /* Starts the heading rules. */
 } /* Ends the form button rules. */
 /* Styles the feedback after form submission. */
 .form-message { /* Starts the feedback rules. */
-  min-height: 22px; /* Reserves space for the message. */
+  min-height: 24px; /* Reserves space for the message. */
   margin: 12px 0 0; /* Adds space above the message. */
-  color: #426748; /* Uses a calm green. */
+  color: var(--olive-800); /* Uses a calm green. */
   font-size: 14px; /* Keeps the message compact. */
   line-height: 1.5; /* Makes longer text easy to read. */
 } /* Ends the feedback rules. */
 /* Centers the link between login and registration. */
 .form-switch { /* Starts the account link rules. */
   margin: 20px 0 0; /* Adds space above the link. */
-  color: #6b746d; /* Uses muted text. */
+  color: var(--olive-800); /* Uses secondary text. */
   font-size: 14px; /* Keeps the text compact. */
   text-align: center; /* Centers the message. */
 } /* Ends the account link rules. */
 /* Colors the login and register link. */
 .form-switch a { /* Starts the account link rules. */
-  color: #9a5738; /* Uses the warm accent. */
-  font-weight: bold; /* Helps the link stand out. */
+  color: var(--olive-800); /* Uses the olive accent. */
+  font-weight: 500; /* Helps the link stand out. */
 } /* Ends the account link rules. */
 /* Separates the footer from the page content. */
 .site-footer { /* Starts the footer rules. */
   padding: 20px; /* Adds room in the footer. */
-  border-top: 1px solid #e9e5dc; /* Draws a soft top line. */
-  color: #7b837d; /* Uses muted footer text. */
+  border-top: 1px solid var(--olive-line); /* Draws a soft top line. */
+  color: var(--olive-800); /* Uses muted footer text. */
   font-size: 13px; /* Keeps the text small. */
   text-align: center; /* Centers the footer note. */
 } /* Ends the footer rules. */
 /* Changes the layout for tablets and phones. */
+/* Keeps order history consistent with the olive shop styling. */
+.orders-main {
+  width: min(1000px, calc(100% - 64px));
+  min-height: calc(100vh - 180px);
+  margin: 48px auto;
+}
+.orders-heading {
+  margin-bottom: 24px;
+}
+.orders-heading h1 {
+  font-size: clamp(36px, 5vw, 48px);
+  line-height: 1.08;
+}
+.orders-intro {
+  margin: 12px 0 0;
+  color: var(--olive-800);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.orders-panel {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--olive-line);
+  border-radius: 16px;
+  background: white;
+}
+.orders-note,
+.order-empty {
+  margin: 0;
+  color: var(--olive-800);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.order-list {
+  display: grid;
+  gap: 12px;
+}
+.order-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--olive-line);
+  border-radius: 12px;
+  background: var(--olive-50);
+}
+.order-reference {
+  margin: 0 0 8px;
+  color: var(--olive-800);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.order-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.order-price {
+  margin: 0;
+  color: var(--olive-950);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.order-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--olive-200);
+  color: var(--olive-950);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.order-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.order-action:disabled {
+  border-color: var(--olive-line);
+  background: var(--olive-50);
+  color: var(--olive-800);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+@media (max-width: 1040px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 760px) { /* Starts the medium screen rules. */
   .header-inner { /* Changes the header arrangement. */
     padding: 16px 0; /* Adds space above and below. */
@@ -487,21 +649,40 @@ h1, h2 { /* Starts the heading rules. */
     align-items: flex-start; /* Aligns stacked items left. */
   } /* Ends the welcome section change. */
   .hero-photo { /* Changes the photo size. */
-    width: min(100%, 420px); /* Centers a readable photo below the text. */
+    width: min(100%, 480px); /* Centers a readable photo below the text. */
+    min-width: 0; /* Prevents the photo from overflowing small screens. */
     align-self: center; /* Centers the photo below the text. */
-  } /* Ends the decorative note change. */
+  } /* Ends the hero photo change. */
   .product-grid { /* Changes the product grid. */
-    grid-template-columns: repeat(2, 1fr); /* Uses two columns. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Uses two columns. */
   } /* Ends the product grid change. */
 } /* Ends the medium screen rules. */
 /* Changes the layout for small phones. */
 @media (max-width: 520px) { /* Starts the small screen rules. */
+  .orders-main {
+    width: calc(100% - 32px);
+    margin: 32px auto;
+  }
+  .orders-panel {
+    padding: 20px;
+  }
+  .order-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .order-actions {
+    grid-column: auto;
+  }
+  .order-action {
+    flex: 1;
+  }
   .hero, .shop-section { /* Changes section widths. */
-    width: calc(100% - 28px); /* Leaves small page margins. */
+    width: calc(100% - 32px); /* Leaves small page margins. */
   } /* Ends the width change. */
   .hero { /* Changes the welcome section. */
-    margin-top: 20px; /* Reduces the top gap. */
-    padding: 26px 22px; /* Reduces the inside space. */
+    margin-top: 24px; /* Reduces the top gap. */
+    padding: 24px; /* Reduces the inside space. */
   } /* Ends the welcome section change. */
   .product-grid { /* Changes the product grid. */
     grid-template-columns: 1fr; /* Uses one column. */
@@ -510,6 +691,6 @@ h1, h2 { /* Starts the heading rules. */
     height: 160px; /* Reduces the image height. */
   } /* Ends the product picture change. */
   .bag-count { /* Changes the bag pill. */
-    padding: 7px 10px; /* Reduces the inside space. */
+    padding: 8px 12px; /* Keeps the control aligned with the desktop style. */
   } /* Ends the bag pill change. */
 } /* Ends the small screen rules. */

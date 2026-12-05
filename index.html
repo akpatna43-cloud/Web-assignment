@@ -18,12 +18,13 @@
 <a class="brand" href="index.html">Paper Trail<span>.</span></a> <!-- Links the shop name home. -->
 <nav class="main-nav" aria-label="Main navigation"> <!-- Starts the main menu. -->
 <a class="current" href="index.html">Home</a> <!-- Opens the home page. -->
+<a href="orders.html">My orders</a> <!-- Opens saved demo orders. -->
 <a href="about.html">About us</a> <!-- Opens the about page. -->
 <a href="about.html#contact">Contact us</a> <!-- Jumps to the contact form. -->
 <a href="login.html">Login</a> <!-- Opens the login page. -->
 <a href="register.html">Register</a> <!-- Opens the register page. -->
 </nav> <!-- Ends the main menu. -->
-<a class="bag-count" href="index.html#cart" aria-label="View shopping cart"><span aria-hidden="true">🛒</span><span>Cart</span><span class="cart-badge" id="bag-count">0</span></a> <!-- Opens the cart and shows its item count. -->
+<a class="bag-count" href="index.html#cart" aria-label="View shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1"></circle><circle cx="19" cy="20" r="1"></circle><path d="M3 4h2l2.4 11.2A2 2 0 0 0 9.4 17h8.7a2 2 0 0 0 1.9-1.4L22 8H6"></path></svg><span>Cart</span><span class="cart-badge" id="bag-count">0</span></a> <!-- Opens the cart and shows its item count. -->
 </div> <!-- Ends the header layout. -->
 </header> <!-- Ends the header. -->
 <!-- Holds the main page content. -->
@@ -32,13 +33,13 @@
 <section class="hero"> <!-- Starts the welcome section. -->
 <div class="hero-copy"> <!-- Wraps the welcome text. -->
 <p class="eyebrow">Stationery and study essentials</p> <!-- Gives a short introduction. -->
-<h1>A little space for big ideas.</h1> <!-- Shows the main message. -->
-<p class="hero-text">Pens, geometry tools, backpacks, and books for class, study, and everyday ideas.</p> <!-- Describes the shop. -->
-<a class="button-link" href="#shop">See what we made</a> <!-- Jumps down to the products. -->
+<h1>Stationery for class and study</h1> <!-- Shows the main message. -->
+<p class="hero-text">Pens, geometry tools, backpacks, and books for class, study, and everyday ideas</p> <!-- Describes the shop. -->
+<a class="button-link" href="#shop">Browse supplies</a> <!-- Jumps down to the products. -->
 </div> <!-- Ends the welcome text. -->
 <figure class="hero-photo"> <!-- Adds a stationery photo to the welcome section. -->
 <img src="images/study-books-pencil-set.jpeg" alt="Open book, pencils, and a stack of study books" fetchpriority="high"> <!-- Shows study supplies from the project images. -->
-<figcaption>Study supplies for your next big idea.</figcaption> <!-- Adds a short photo caption. -->
+<figcaption>Books and tools for your next study session</figcaption> <!-- Adds a short photo caption. -->
 </figure> <!-- Ends the welcome photo. -->
 </section> <!-- Ends the welcome section. -->
 <!-- Shows the products in this demo shop. -->
@@ -51,43 +52,43 @@
 <div class="product-grid"> <!-- Arranges products in a grid. -->
 <article class="product-card"> <!-- Starts the geometry set card. -->
 <figure class="product-picture"><img src="images/geometry-drawing-set.jpeg" alt="Geometry drawing tools with clipboard and rulers" loading="lazy"></figure> <!-- Shows the geometry set photo. -->
-<div class="product-details"><h3>Geometry Drawing Set</h3><p>Compass, rulers, and tools for class geometry.</p><div class="product-bottom"><strong>₹349</strong><button class="small-button add-button" data-name="Geometry Drawing Set" data-price="349" type="button">Add to cart</button></div></div> <!-- Gives the set details and price. -->
+<div class="product-details"><h3>Geometry Drawing Set</h3><p>Compass, rulers, and tools for class geometry.</p><div class="product-bottom"><strong>₹349</strong><div class="product-actions"><button class="small-button add-button" data-name="Geometry Drawing Set" data-price="349" type="button">Add to cart</button><button class="small-button buy-button" data-name="Geometry Drawing Set" data-price="349" type="button">Buy now</button></div></div></div> <!-- Gives the set details and price. -->
 </article> <!-- Ends the geometry set card. -->
 <article class="product-card"> <!-- Starts the desk organizer card. -->
 <figure class="product-picture"><img src="images/desk-organizer.jpeg" alt="Desk organizer holding pens and study supplies" loading="lazy"></figure> <!-- Shows the desk organizer photo. -->
-<div class="product-details"><h3>Desk Organizer</h3><p>A tidy home for pens, markers, and small supplies.</p><div class="product-bottom"><strong>₹799</strong><button class="small-button add-button" data-name="Desk Organizer" data-price="799" type="button">Add to cart</button></div></div> <!-- Gives the organizer details and price. -->
+<div class="product-details"><h3>Desk Organizer</h3><p>A tidy home for pens, markers, and small supplies.</p><div class="product-bottom"><strong>₹799</strong><div class="product-actions"><button class="small-button add-button" data-name="Desk Organizer" data-price="799" type="button">Add to cart</button><button class="small-button buy-button" data-name="Desk Organizer" data-price="799" type="button">Buy now</button></div></div></div> <!-- Gives the organizer details and price. -->
 </article> <!-- Ends the desk organizer card. -->
 <article class="product-card"> <!-- Starts the grey backpack card. -->
 <figure class="product-picture"><img src="images/grey-study-backpack.jpeg" alt="Grey backpack with several zip pockets" loading="lazy"></figure> <!-- Shows the grey backpack photo. -->
-<div class="product-details"><h3>Grey Study Backpack</h3><p>A simple everyday bag for books and supplies.</p><div class="product-bottom"><strong>₹1,299</strong><button class="small-button add-button" data-name="Grey Study Backpack" data-price="1299" type="button">Add to cart</button></div></div> <!-- Gives the grey backpack details and price. -->
+<div class="product-details"><h3>Grey Study Backpack</h3><p>A simple everyday bag for books and supplies.</p><div class="product-bottom"><strong>₹1,299</strong><div class="product-actions"><button class="small-button add-button" data-name="Grey Study Backpack" data-price="1299" type="button">Add to cart</button><button class="small-button buy-button" data-name="Grey Study Backpack" data-price="1299" type="button">Buy now</button></div></div></div> <!-- Gives the grey backpack details and price. -->
 </article> <!-- Ends the grey backpack card. -->
 <article class="product-card"> <!-- Starts the pink backpack card. -->
 <figure class="product-picture"><img src="images/pink-campus-backpack.jpeg" alt="Pink backpack beside a study desk" loading="lazy"></figure> <!-- Shows the pink backpack photo. -->
-<div class="product-details"><h3>Pink Campus Backpack</h3><p>A roomy backpack for books and daily essentials.</p><div class="product-bottom"><strong>₹1,499</strong><button class="small-button add-button" data-name="Pink Campus Backpack" data-price="1499" type="button">Add to cart</button></div></div> <!-- Gives the pink backpack details and price. -->
+<div class="product-details"><h3>Pink Campus Backpack</h3><p>A roomy backpack for books and daily essentials.</p><div class="product-bottom"><strong>₹1,499</strong><div class="product-actions"><button class="small-button add-button" data-name="Pink Campus Backpack" data-price="1499" type="button">Add to cart</button><button class="small-button buy-button" data-name="Pink Campus Backpack" data-price="1499" type="button">Buy now</button></div></div></div> <!-- Gives the pink backpack details and price. -->
 </article> <!-- Ends the pink backpack card. -->
 <article class="product-card"> <!-- Starts the maroon backpack card. -->
 <figure class="product-picture"><img src="images/maroon-school-backpack.jpeg" alt="Maroon and white school backpack" loading="lazy"></figure> <!-- Shows the maroon backpack photo. -->
-<div class="product-details"><h3>Maroon School Backpack</h3><p>A classic school bag with useful front pockets.</p><div class="product-bottom"><strong>₹1,099</strong><button class="small-button add-button" data-name="Maroon School Backpack" data-price="1099" type="button">Add to cart</button></div></div> <!-- Gives the maroon backpack details and price. -->
+<div class="product-details"><h3>Maroon School Backpack</h3><p>A classic school bag with useful front pockets.</p><div class="product-bottom"><strong>₹1,099</strong><div class="product-actions"><button class="small-button add-button" data-name="Maroon School Backpack" data-price="1099" type="button">Add to cart</button><button class="small-button buy-button" data-name="Maroon School Backpack" data-price="1099" type="button">Buy now</button></div></div></div> <!-- Gives the maroon backpack details and price. -->
 </article> <!-- Ends the maroon backpack card. -->
 <article class="product-card"> <!-- Starts the blue ball pen card. -->
 <figure class="product-picture"><img src="images/blue-grip-ball-pen.jpeg" alt="Blue grip ballpoint pen" loading="lazy"></figure> <!-- Shows the blue ball pen photo. -->
-<div class="product-details"><h3>Blue Grip Ball Pen</h3><p>A comfortable blue pen for everyday writing.</p><div class="product-bottom"><strong>₹39</strong><button class="small-button add-button" data-name="Blue Grip Ball Pen" data-price="39" type="button">Add to cart</button></div></div> <!-- Gives the ball pen details and price. -->
+<div class="product-details"><h3>Blue Grip Ball Pen</h3><p>A comfortable blue pen for everyday writing.</p><div class="product-bottom"><strong>₹39</strong><div class="product-actions"><button class="small-button add-button" data-name="Blue Grip Ball Pen" data-price="39" type="button">Add to cart</button><button class="small-button buy-button" data-name="Blue Grip Ball Pen" data-price="39" type="button">Buy now</button></div></div></div> <!-- Gives the ball pen details and price. -->
 </article> <!-- Ends the blue ball pen card. -->
 <article class="product-card"> <!-- Starts the fountain pen card. -->
 <figure class="product-picture"><img src="images/wood-finish-fountain-pen.jpeg" alt="Wood finish fountain pen with gold details" loading="lazy"></figure> <!-- Shows the fountain pen photo. -->
-<div class="product-details"><h3>Wood Finish Fountain Pen</h3><p>A classic looking pen for careful writing.</p><div class="product-bottom"><strong>₹899</strong><button class="small-button add-button" data-name="Wood Finish Fountain Pen" data-price="899" type="button">Add to cart</button></div></div> <!-- Gives the fountain pen details and price. -->
+<div class="product-details"><h3>Wood Finish Fountain Pen</h3><p>A classic looking pen for careful writing.</p><div class="product-bottom"><strong>₹899</strong><div class="product-actions"><button class="small-button add-button" data-name="Wood Finish Fountain Pen" data-price="899" type="button">Add to cart</button><button class="small-button buy-button" data-name="Wood Finish Fountain Pen" data-price="899" type="button">Buy now</button></div></div></div> <!-- Gives the fountain pen details and price. -->
 </article> <!-- Ends the fountain pen card. -->
 <article class="product-card"> <!-- Starts the executive pen card. -->
 <figure class="product-picture"><img src="images/black-executive-pen.jpeg" alt="Black executive pen with gold trim" loading="lazy"></figure> <!-- Shows the black pen photo. -->
-<div class="product-details"><h3>Black Executive Pen</h3><p>A smart pen for notes, lists, and signatures.</p><div class="product-bottom"><strong>₹699</strong><button class="small-button add-button" data-name="Black Executive Pen" data-price="699" type="button">Add to cart</button></div></div> <!-- Gives the executive pen details and price. -->
+<div class="product-details"><h3>Black Executive Pen</h3><p>A smart pen for notes, lists, and signatures.</p><div class="product-bottom"><strong>₹699</strong><div class="product-actions"><button class="small-button add-button" data-name="Black Executive Pen" data-price="699" type="button">Add to cart</button><button class="small-button buy-button" data-name="Black Executive Pen" data-price="699" type="button">Buy now</button></div></div></div> <!-- Gives the executive pen details and price. -->
 </article> <!-- Ends the executive pen card. -->
 <article class="product-card"> <!-- Starts the books bundle card. -->
 <figure class="product-picture"><img src="images/classic-books-bundle.jpeg" alt="A stack of classic hardback books" loading="lazy"></figure> <!-- Shows the book bundle photo. -->
-<div class="product-details"><h3>Classic Books Bundle</h3><p>A decorative stack of hardback reading books.</p><div class="product-bottom"><strong>₹1,499</strong><button class="small-button add-button" data-name="Classic Books Bundle" data-price="1499" type="button">Add to cart</button></div></div> <!-- Gives the books bundle details and price. -->
+<div class="product-details"><h3>Classic Books Bundle</h3><p>A decorative stack of hardback reading books.</p><div class="product-bottom"><strong>₹1,499</strong><div class="product-actions"><button class="small-button add-button" data-name="Classic Books Bundle" data-price="1499" type="button">Add to cart</button><button class="small-button buy-button" data-name="Classic Books Bundle" data-price="1499" type="button">Buy now</button></div></div></div> <!-- Gives the books bundle details and price. -->
 </article> <!-- Ends the books bundle card. -->
 <article class="product-card"> <!-- Starts the study bundle card. -->
 <figure class="product-picture"><img src="images/study-books-pencil-set.jpeg" alt="Open book, pencils, and a stack of study books" loading="lazy"></figure> <!-- Shows the study bundle photo. -->
-<div class="product-details"><h3>Study Desk Bundle</h3><p>Books and pencils to get a study session started.</p><div class="product-bottom"><strong>₹999</strong><button class="small-button add-button" data-name="Study Desk Bundle" data-price="999" type="button">Add to cart</button></div></div> <!-- Gives the study bundle details and price. -->
+<div class="product-details"><h3>Study Desk Bundle</h3><p>Books and pencils to get a study session started.</p><div class="product-bottom"><strong>₹999</strong><div class="product-actions"><button class="small-button add-button" data-name="Study Desk Bundle" data-price="999" type="button">Add to cart</button><button class="small-button buy-button" data-name="Study Desk Bundle" data-price="999" type="button">Buy now</button></div></div></div> <!-- Gives the study bundle details and price. -->
 </article> <!-- Ends the study bundle card. -->
 </div> <!-- Ends the product grid. -->
 </section> <!-- Ends the product section. -->
