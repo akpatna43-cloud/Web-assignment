@@ -1,71 +1,75 @@
 # Paper Trail
 
-Paper Trail is a small stationery and study supplies e-commerce website made as a first-semester web development project. It uses basic HTML, CSS, and JavaScript.
+Paper Trail is a responsive stationery and study supplies shop built as a first-semester web development project. It uses plain HTML, CSS, and JavaScript, with no build step or server-side code.
 
 ## Pages
 
-- **Home** (`index.html`) — shows 10 products and the shopping cart.
-- **About us** (`about.html`) — tells the shop story and includes the Contact us form.
-- **Login** (`login.html`) — a front-end login form demo.
-- **Register** (`register.html`) — a front-end registration form demo.
-- **My orders** (`orders.html`) — lists demo purchases and lets visitors record a return request or cancel an order.
-
-The Contact us form is part of the About us page, so there is no separate Contact page.
+| File | What it contains |
+| --- | --- |
+| `index.html` | Home page, 10 product cards, sample prices, and the shopping cart. |
+| `about.html` | Shop story and a demo contact form. |
+| `orders.html` | Demo order history, with return and cancel actions. |
+| `login.html` | Front-end login form demonstration. |
+| `register.html` | Front-end registration form demonstration. |
 
 ## Features
 
-- Add products to the cart and see the quantity and total price.
-- Buy a product directly and view the saved demo order in My orders.
-- Return and cancel actions update the demo order status.
-- The header cart button shows the item count and links to the cart section.
-- Remove an item or clear the whole cart.
-- The cart is saved in the browser with `localStorage`.
-- Demo orders are saved in the browser with `localStorage`.
-- The forms check required fields and show a message when submitted.
-- The layout adjusts for smaller screens.
-- All 10 supplied product photos are stored locally in the `images` folder.
-- The product prices are sample prices for this class project.
+- Add products to the cart, change quantities by adding again, remove products, or clear the cart.
+- Buy a product directly to create a demo order and open My orders.
+- Request a return or cancel an order while its status is `Processing`.
+- Show the cart item count in the shared site header.
+- Save the cart and demo orders in browser `localStorage`.
+- Validate required form fields and show an on-page demo response.
+- Use a responsive layout for smaller screens.
+- Load all product photos locally from the `images/` folder.
 
-## How to open the website
+## Run the project
 
-1. Open the project folder.
-2. Double-click `index.html` to open the home page in a web browser.
-3. Use the menu to visit the other pages.
+1. Open the project folder in an editor such as Visual Studio Code.
+2. Start a local static server, such as the Live Server extension.
+3. Open the local address provided by the server and browse from `index.html`.
 
-## Project guide
-
-The [detailed project guide PDF](output/pdf/Paper_Trail_Project_Guide.pdf) explains the pages, code, cart storage, forms, and syllabus concepts used so far.
+There is no package installation or build command. Serving the folder from `http://localhost` gives browser storage a consistent website origin. Data stays in the current browser profile and is not shared between devices.
 
 ## Project files
 
-- `index.html` — home page and cart.
-- `about.html` — about information and contact form.
-- `login.html` — login form.
-- `register.html` — registration form.
-- `orders.html` — demo order history.
-- `style.css` — styles shared by all pages.
-- `script.js` — cart and form interactions.
-- `images/` — product photos used on the home page.
+```text
+index.html       Home page and cart
+about.html       Shop story and contact form
+orders.html      Demo order history
+login.html       Demo login form
+register.html    Demo registration form
+style.css        Shared layout, colors, and responsive styles
+script.js        Cart, demo orders, and form interactions
+images/          Product photos used by the website
+output/pdf/      Detailed project guide
+```
 
 ## Products and sample prices
 
-| Product | Image file | Sample price |
+| Product | Image | Sample price |
 | --- | --- | ---: |
-| Geometry Drawing Set | `images/geometry-drawing-set.jpeg` | Rs. 349 |
-| Desk Organizer | `images/desk-organizer.jpeg` | Rs. 799 |
-| Grey Study Backpack | `images/grey-study-backpack.jpeg` | Rs. 1,299 |
-| Pink Campus Backpack | `images/pink-campus-backpack.jpeg` | Rs. 1,499 |
-| Maroon School Backpack | `images/maroon-school-backpack.jpeg` | Rs. 1,099 |
-| Blue Grip Ball Pen | `images/blue-grip-ball-pen.jpeg` | Rs. 39 |
-| Wood Finish Fountain Pen | `images/wood-finish-fountain-pen.jpeg` | Rs. 899 |
-| Black Executive Pen | `images/black-executive-pen.jpeg` | Rs. 699 |
-| Classic Books Bundle | `images/classic-books-bundle.jpeg` | Rs. 1,499 |
-| Study Desk Bundle | `images/study-books-pencil-set.jpeg` | Rs. 999 |
+| Geometry Drawing Set | `geometry-drawing-set.jpeg` | INR 349 |
+| Desk Organizer | `desk-organizer.jpeg` | INR 799 |
+| Grey Study Backpack | `grey-study-backpack.jpeg` | INR 1,299 |
+| Pink Campus Backpack | `pink-campus-backpack.jpeg` | INR 1,499 |
+| Maroon School Backpack | `maroon-school-backpack.jpeg` | INR 1,099 |
+| Blue Grip Ball Pen | `blue-grip-ball-pen.jpeg` | INR 39 |
+| Wood Finish Fountain Pen | `wood-finish-fountain-pen.jpeg` | INR 899 |
+| Black Executive Pen | `black-executive-pen.jpeg` | INR 699 |
+| Classic Books Bundle | `classic-books-bundle.jpeg` | INR 1,499 |
+| Study Desk Bundle | `study-books-pencil-set.jpeg` | INR 999 |
 
-## Product images
+Images are stored once in `images/` and reused where needed. The displayed prices are examples for the class project.
 
-The images supplied with the project are copied into `images/` and connected to their matching product cards. They are local files, so the product photos do not need an internet connection.
+## Browser storage and project limits
 
-## Note
+The cart uses the `paperTrailCart` local-storage key. Demo orders use `paperTrailOrders`. Both are stored only in the visitor's browser for this site. Clearing browser data can remove them.
 
-This is a front-end class project. The login and register forms do not create or check real accounts, and the contact form does not send messages.
+Login, registration, and contact forms are demonstrations. They do not create real accounts, send email, or save form submissions to a server. The shop has no backend, database, checkout, or payment processing.
+
+## Hosting
+
+The repository includes a GitHub Actions workflow for Azure Static Web Apps. A push to the `main` branch starts the static site deployment.
+
+For the full walkthrough of the pages, assets, cart, order flow, forms, and web development concepts, see [Paper Trail Project Guide](output/pdf/Paper_Trail_Project_Guide.pdf).
